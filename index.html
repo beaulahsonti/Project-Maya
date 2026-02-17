@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Maya | Aegis-Link Pipeline</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="grid-overlay"></div>
+
+    <header class="main-header">
+        <div class="logo">
+            <span class="icon">🛡️</span>
+            <div class="title-group">
+                <h1>PROJECT MAYA</h1>
+                <p>SECURE OPERATIONAL PIPELINE</p>
+            </div>
+        </div>
+        <div class="global-actions">
+            <button id="advisor-btn" class="action-btn secondary" disabled>CONSULT ADVISOR</button>
+            <button id="view-cover-btn" class="icon-btn" title="View Cover Image" disabled>👁️</button>
+            <label for="cover-upload" class="upload-btn primary">
+                UPLOAD COVER IMAGE
+                <input type="file" id="cover-upload" accept="image/*" hidden>
+            </label>
+        </div>
+    </header>
+
+    <main class="pipeline-container">
+        <!-- SENDER ZONE -->
+        <section class="ops-zone">
+            <div class="zone-label">FIELD OPERATIVE</div>
+            <div class="mobile-mockup" id="sender-mobile">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <span class="carrier">SENDER</span>
+                    </div>
+                    <div class="screen-content">
+                        <div class="placeholder-text" id="sender-placeholder">Awaiting Intel Upload...</div>
+                        <div class="image-box hidden" id="sender-image-container">
+                            <span class="box-label">REAL IMAGE (MAP)</span>
+                            <img id="sender-map-preview" src="" alt="Secret Map">
+                        </div>
+                    </div>
+                    <div class="action-bar">
+                        <label for="secret-upload" class="upload-btn block">
+                            SELECT TACTICAL ASSET
+                            <input type="file" id="secret-upload" accept="image/*" hidden>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BRIDGE ZONE -->
+        <section class="bridge-zone">
+            <div class="zone-label">STEGO BRIDGE......</div>
+            <div class="logic-flow">
+                <div class="flow-stage" id="stage-input">
+                    <div class="stage-icon">📁</div>
+                    <span>ORIGINAL SOURCE</span>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-stage" id="stage-process">
+                    <div class="node-box" id="stego-preview-container">
+                        <img id="stego-preview-img" style="width:100%; height:100%; object-fit:cover; display:none;">
+                        <div id="stego-placeholder" style="color: #334155; font-size: 24px;">🛡️</div>
+                    </div>
+                    <span>TRANSFORMATION</span>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-stage" id="stage-output">
+                    <div class="stage-icon recovered">🛰️</div>
+                    <span>DECODED RESULT</span>
+                </div>
+            </div>
+
+            <button id="execute-btn" class="execute-btn" disabled>EXECUTE</button>
+            <div id="status-log" class="status-log">SYSTEM: STANDBY</div>
+        </section>
+
+        <!-- RECEIVER ZONE -->
+        <section class="ops-zone">
+            <div class="zone-label">COMMAND CENTER</div>
+            <div class="mobile-mockup" id="receiver-mobile">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <span class="carrier">RECIEVER</span>
+                    </div>
+                    <div class="screen-content">
+                        <div class="placeholder-text" id="receiver-placeholder">Waiting for Stream...</div>
+                        <div class="image-box hidden" id="receiver-image-container">
+                            <span class="box-label">REAL IMAGE (MAP)</span>
+                            <img id="receiver-map-preview" src="" alt="Recovered Map">
+                        </div>
+                        <button id="reconstruct-btn" class="upload-btn block hidden" style="margin-top: 15px;">AI
+                            RECONSTRUCT</button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Image Modal -->
+    <div id="image-modal" class="modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modal-img">
+        <div id="modal-caption"></div>
+    </div>
+
+    <!-- Hidden Canvases for Processing -->
+    <canvas id="cover-canvas" style="display:none;"></canvas>
+    <canvas id="secret-canvas" style="display:none;"></canvas>
+    <canvas id="stego-canvas" style="display:none;"></canvas>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

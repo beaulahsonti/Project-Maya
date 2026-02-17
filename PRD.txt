@@ -1,0 +1,104 @@
+---
+
+# **Project Requirements Document (PRD): Project Maya**
+
+## **1. Introduction**
+
+**Project Maya** is a high-impact steganography platform designed for secure, covert communication in national defense scenarios. It enables field operatives to transmit high-value tactical data (maps, coordinates, or mission briefs) hidden within seemingly benign "civilian" images.
+
+### **1.1 Purpose**
+
+To provide a "Low Probability of Detection" (LPD) communication channel that bypasses visual inspection and basic algorithmic detection, ensuring critical intel reaches Command & Control (C2) through public or contested networks.
+
+---
+
+## **2. Target Audience & Impact**
+
+* **Field Operatives:** Need to send data without risking "compromise by device search."
+* **Command & Control (C2):** Need a reliable way to extract "ground truth" intel from field assets.
+* **Stakeholders:** APSDMA / Defense Panels looking for "Indigenous Secure Communication" tools.
+
+---
+
+## **3. Functional Requirements**
+
+### **3.1 The Encoding Suite (Sender Side)**
+
+* **FR 1.1: Multi-Format Support:** Support for PNG and JPG as cover images.
+* **FR 1.2: Automatic Image Alignment:** The system must automatically resize the "Secret Asset" to match the "Cover Image" resolution using high-quality interpolation (OpenCV INTER_AREA).
+* **FR 1.3: 4-4 Bit-Plane Slicing:**
+* Strip the 4 Least Significant Bits (LSBs) of the Cover.
+* Inject the 4 Most Significant Bits (MSBs) of the Secret.
+
+
+* **FR 1.4: Stego-Generation:** Export the final image as a lossless PNG to prevent compression artifacts from destroying the hidden data.
+
+### **3.2 The Mock Transport Layer (The "Wire")**
+
+* **FR 2.1: Metadata Scrubbing:** Automatically remove EXIF data (GPS, timestamps, device info) to prevent tracking.
+* **FR 2.2: Buffer Simulation:** A temporary storage "state" that holds the image until the Command UI requests it.
+* **FR 2.3: Intercept View:** A mode allowing users to see the image as it appears "on the wire," proving its innocence.
+
+### **3.3 The Command Decoder (Receiver Side)**
+
+* **FR 3.1: Bit Isolation:** Isolate the lower 4 bits of the received image.
+* **FR 3.2: Spatial Reconstruction:** Shift bits back to MSB position to recreate the visual structure of the tactical map.
+* **FR 3.3: Post-Extraction Denoising:** Apply a basic median filter to reduce quantization noise from the 4-bit reconstruction.
+
+---
+
+## **4. Technical Architecture**
+
+### **4.1 Technology Stack**
+
+* **Frontend:** Streamlit (For the Interactive Dashboard).
+* **Backend:** Python 3.10+.
+* **Processing:** OpenCV (Image manipulation), NumPy (Matrix bitwise operations).
+* **Deployment:** Docker (for "zero-install" portability).
+
+### **4.2 Mathematical Logic**
+
+The core operation is a bitwise fusion:
+
+
+
+*Where  is the mask for the top 4 bits, and  moves the secret's top bits to the bottom.*
+
+---
+
+## **5. UI/UX Specifications**
+
+### **Tab 1: Tactical Entry (Encoder)**
+
+* **Dropzone A:** "Public Cover" (e.g., a photo of a street market).
+* **Dropzone B:** "Tactical Asset" (e.g., a hand-drawn map of a coastline).
+* **Button:** "Execute Maya."
+* **Output:** Preview of the Stego image with a histogram comparison.
+
+### **Tab 2: The Wire (Transport)**
+
+* **Visual:** A progress bar showing "Encrypted Transfer."
+* **Status:** "Metadata Strip: Success", "Payload Integrity: 100%".
+
+### **Tab 3: Command Center (Decoder)**
+
+* **Action:** "Analyze Received Image."
+* **Output:** The extracted "Secret Asset" revealed in high contrast.
+
+---
+
+## **6. Success Metrics (The "Showable" KPIs)**
+
+1. **Indistinguishability:** No visual difference to the human eye at 100% zoom.
+2. **Structural Similarity (SSIM):** The extracted map should have an SSIM  compared to the original secret image.
+3. **Speed:** Processing (Encoding/Decoding) must take  seconds for a 1080p image.
+
+---
+
+## **7. Future Enhancements (Phase 2)**
+
+* **AES Encryption:** Encrypt the 4-bit secret data *before* hiding it in the cover.
+* **AI Denoising:** Use a GAN (Generative Adversarial Network) to sharpen the extracted 4-bit map back to "High Definition."
+
+---
+
